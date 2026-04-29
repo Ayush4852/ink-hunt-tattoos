@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Ink Hunt Tattoos — Pune's premier custom tattoo & piercing studio in Balewadi. Thus Spake The Soul." />
+  <title>Ink Hunt Tattoos | Custom Tattoo &amp; Piercing Studio · Balewadi, Pune</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============== PRELOADER ============== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">
+        <img src="logo.png" alt="Ink Hunt Tattoos" id="preloaderLogo" />
+        <div class="preloader__logo-pulse"></div>
+      </div>
+      <div class="preloader__text" id="preText">THUS SPAKE THE SOUL</div>
+      <div class="preloader__bar">
+        <div class="preloader__bar-fill" id="preBar"></div>
+      </div>
+      <div class="preloader__pct" id="prePct">0<small>%</small></div>
+    </div>
+  </div>
+
+  <!-- ============== CUSTOM CURSOR ============== -->
+  <div class="cursor" id="cursor">
+    <div class="cursor__inner"></div>
+    <div class="cursor__label" id="cursorLabel"></div>
+  </div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============== NOISE OVERLAY ============== -->
+  <div class="noise"></div>
+
+  <!-- ============== NAVIGATION ============== -->
+  <header class="nav" id="nav">
+    <div class="nav__container">
+      <a href="#home" class="nav__logo" data-cursor="hover">
+        <img src="logo.png" alt="Ink Hunt" id="navLogo" />
+        <span class="nav__brand">
+          <span class="nav__brand-name">Ink Hunt</span>
+          <span class="nav__brand-sub">Tattoos · Pune</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#home" class="nav__link" data-cursor="hover"><span>01</span>Home</a>
+        <a href="#about" class="nav__link" data-cursor="hover"><span>02</span>About</a>
+        <a href="#services" class="nav__link" data-cursor="hover"><span>03</span>Services</a>
+        <a href="#gallery" class="nav__link" data-cursor="hover"><span>04</span>Gallery</a>
+        <a href="#process" class="nav__link" data-cursor="hover"><span>05</span>Process</a>
+        <a href="#faq" class="nav__link" data-cursor="hover"><span>06</span>FAQ</a>
+        <a href="#contact" class="nav__link" data-cursor="hover"><span>07</span>Contact</a>
+      </nav>
+
+      <a href="#booking" class="nav__cta" data-cursor="magnetic">
+        <span>Book Now</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============== HERO SECTION ============== -->
+  <section class="hero" id="home">
+    <!-- BG video layer -->
+    <div class="hero__media">
+      <video
+        class="hero__video"
+        id="heroVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="https://images.pexels.com/videos/4343483/pexels-photo-4343483.jpeg?auto=compress&cs=tinysrgb&w=1920">
+        <source src="https://videos.pexels.com/video-files/4343483/4343483-hd_1920_1080_24fps.mp4" type="video/mp4" />
+        <source src="https://videos.pexels.com/video-files/4343485/4343485-hd_1920_1080_24fps.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Canvas ink animation: ALWAYS runs on top of video for atmosphere -->
+      <canvas class="hero__canvas" id="inkCanvas"></canvas>
+
+      <!-- Dark overlay for text readability -->
+      <div class="hero__overlay"></div>
+
+      <!-- Decorative grid -->
+      <div class="hero__grid"></div>
+
+      <!-- Centered red glow -->
+      <div class="hero__glow"></div>
+    </div>
+
+    <!-- Video controls -->
+    <button class="hero__sound" id="soundToggle" data-cursor="hover" aria-label="Toggle sound">
+      <span class="hero__sound-bars">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </button>
+
+    <div class="hero__container">
+      <div class="hero__top">
+        <div class="hero__meta">
+          <span class="hero__meta-line"></span>
+          <span class="hero__meta-text">Est. Pune · Balewadi</span>
+        </div>
+        <div class="hero__meta hero__meta--right">
+          <span class="hero__meta-text">Custom · Sterile · Soulful</span>
+          <span class="hero__meta-line"></span>
+        </div>
+      </div>
+
+      <div class="hero__logo-wrap">
+        <img src="logo.png" alt="Ink Hunt Tattoos" class="hero__logo" id="heroLogo" />
+        <div class="hero__logo-ring"></div>
+        <div class="hero__logo-ring hero__logo-ring--2"></div>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__title-line">
+          <span class="hero__title-word" data-text="INK">INK</span>
+        </span>
+        <span class="hero__title-line hero__title-line--accent">
+          <span class="hero__title-word" data-text="HUNT">HUNT</span>
+        </span>
+      </h1>
+
+      <p class="hero__sub" id="heroSub">
+        <em>Thus Spake The Soul</em> — A custom tattoo &amp; piercing sanctuary in Balewadi, Pune,
+        where every line drawn carries weight, story, and intention.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#booking" class="btn btn--primary" data-cursor="magnetic">
+          <span class="btn__label">Book Free Consultation</span>
+          <span class="btn__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+        <a href="#gallery" class="btn btn--ghost" data-cursor="hover">
+          <span class="btn__label">View The Work</span>
+        </a>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__stat">
+          <div class="hero__stat-num" data-count="1000">0</div>
+          <div class="hero__stat-label">Tattoos Completed</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num" data-count="100">0</div>
+          <div class="hero__stat-label">% Sterile Studio</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num" data-count="5">0</div>
+          <div class="hero__stat-label">Star Reviews</div>
+        </div>
+
+        <div class="hero__scroll">
+          <span>Scroll</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== MARQUEE ============== -->
+  <div class="marquee" id="marquee">
+    <div class="marquee__track" id="marqueeTrack">
+      <span class="marquee__item">Thus Spake The Soul</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Custom Tattoos</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Balewadi · Pune</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Sterile · Branded Inks</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Walk-Ins Welcome</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Open All 7 Days</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Thus Spake The Soul</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Custom Tattoos</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Balewadi · Pune</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Sterile · Branded Inks</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Walk-Ins Welcome</span><span class="marquee__dot">✦</span>
+      <span class="marquee__item">Open All 7 Days</span><span class="marquee__dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ============== ABOUT SECTION ============== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__num">/ 01</span>
+        <span class="section-head__label">About The Studio</span>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__visual reveal">
+          <div class="about__img-frame" data-tilt>
+            <img
+              src="https://images.pexels.com/videos/4126114/pexels-photo-4126114.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Tattoo artistry at Ink Hunt"
+              loading="lazy"
+              onerror="this.classList.add('img-fail')"
+            />
+            <div class="about__img-tag">EST. PUNE</div>
+            <div class="about__img-stamp">
+              <svg viewBox="0 0 100 100">
+                <path id="circ" d="M 50 50 m -36 0 a 36 36 0 1 1 72 0 a 36 36 0 1 1 -72 0" fill="none"/>
+                <text font-family="Cinzel" font-size="9" fill="currentColor" letter-spacing="2">
+                  <textPath href="#circ">THUS SPAKE THE SOUL · INK HUNT · </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+          <div class="about__img-deco"></div>
+        </div>
+
+        <div class="about__content">
+          <h2 class="section-title reveal split-text">
+            We don't just <span class="text-accent">ink skin</span>.<br />
+            We translate <em>soul</em> into permanence.
+          </h2>
+
+          <p class="about__lead reveal">
+            Ink Hunt Tattoos is a Pune-based custom tattoo studio in Balewadi,
+            built on warmth, precision, and zero shortcuts. Whether it's your first
+            tattoo or your fifteenth, you sit down with the artist, shape the design
+            together, and walk out with art that couldn't exist on anyone else.
+          </p>
+
+          <p class="about__body reveal">
+            We listen. We sketch. We refine. From microscopic fineline to bold,
+            sprawling sleeves — every piece begins as a conversation and ends as
+            a story you'll wear for life. Branded inks. Single-use needles.
+            A relaxed, judgement-free space.
+          </p>
+
+          <ul class="about__list reveal">
+            <li><span class="about__list-dot"></span>Custom hand-drawn designs only</li>
+            <li><span class="about__list-dot"></span>Hospital-grade hygiene &amp; sterilisation</li>
+            <li><span class="about__list-dot"></span>Industry-leading branded pigments</li>
+            <li><span class="about__list-dot"></span>Honest pricing — confirmed before we start</li>
+            <li><span class="about__list-dot"></span>Open all 7 days · 11AM – 6:30PM</li>
+          </ul>
+
+          <a href="#contact" class="link-arrow reveal" data-cursor="hover">
+            Visit the studio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SERVICES SECTION ============== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__num">/ 02</span>
+        <span class="section-head__label">What We Do</span>
+      </div>
+
+      <h2 class="section-title section-title--center reveal">
+        Craft, in <span class="text-accent">four</span> disciplines.
+      </h2>
+
+      <div class="services__grid">
+        <article class="service-card reveal" data-cursor="hover" data-tilt>
+          <div class="service-card__num">01</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 4 L32 60 M20 16 L44 16 M16 28 L48 28 M20 40 L44 40" />
+              <circle cx="32" cy="50" r="4" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 class="service-card__title">Custom Tattoos</h3>
+          <p class="service-card__desc">
+            From concept to skin. Original artwork hand-drawn around your idea, body,
+            and intention. No flash. No copies.
+          </p>
+          <div class="service-card__bottom">
+            <span>Starting ₹2,500</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cursor="hover" data-tilt>
+          <div class="service-card__num">02</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="32" cy="32" r="20" />
+              <circle cx="32" cy="32" r="6" fill="currentColor" />
+              <path d="M32 4 L32 12 M32 52 L32 60 M4 32 L12 32 M52 32 L60 32" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="service-card__title">Body Piercings</h3>
+          <p class="service-card__desc">
+            Ear, nose, lip, navel and beyond. Sterile, single-use, surgical-grade
+            jewellery — fitted with steady hands.
+          </p>
+          <div class="service-card__bottom">
+            <span>Starting ₹500</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cursor="hover" data-tilt>
+          <div class="service-card__num">03</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M8 32 Q32 8 56 32 Q32 56 8 32 Z" />
+              <path d="M22 32 Q32 22 42 32 Q32 42 22 32 Z" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 class="service-card__title">Cover-Ups</h3>
+          <p class="service-card__desc">
+            Old ink, new chapter. We engineer designs that transform regret into
+            something you're proud to show.
+          </p>
+          <div class="service-card__bottom">
+            <span>Quote on consult</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cursor="hover" data-tilt>
+          <div class="service-card__num">04</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M16 16 L48 48 M48 16 L16 48" />
+              <circle cx="32" cy="32" r="22" />
+            </svg>
+          </div>
+          <h3 class="service-card__title">Touch-Ups &amp; Aftercare</h3>
+          <p class="service-card__desc">
+            Free first touch-up within 60 days. Detailed aftercare plan with every
+            session — we follow up till it heals clean.
+          </p>
+          <div class="service-card__bottom">
+            <span>Complimentary</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== GALLERY SECTION ============== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__num">/ 03</span>
+        <span class="section-head__label">Selected Work</span>
+      </div>
+
+      <div class="gallery__head">
+        <h2 class="section-title reveal">
+          A look inside the <span class="text-accent">portfolio</span>.
+        </h2>
+        <div class="gallery__filters reveal">
+          <button class="gallery__filter is-active" data-filter="all" data-cursor="hover">All</button>
+          <button class="gallery__filter" data-filter="black" data-cursor="hover">Blackwork</button>
+          <button class="gallery__filter" data-filter="fine" data-cursor="hover">Fineline</button>
+          <button class="gallery__filter" data-filter="real" data-cursor="hover">Realism</button>
+          <button class="gallery__filter" data-filter="geo" data-cursor="hover">Geometric</button>
+        </div>
+      </div>
+
+      <div class="gallery__grid" id="galleryGrid">
+        <a class="gal-item gal-item--tall" data-cat="black" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4343483/pexels-photo-4343483.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Blackwork tattoo in progress" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Blackwork</div>
+            <div class="gal-item__title">Sleeve Detail</div>
+            <div class="gal-item__meta">8 hours · Forearm</div>
+          </div>
+        </a>
+
+        <a class="gal-item" data-cat="fine" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4126114/pexels-photo-4126114.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fineline tattoo work" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Fineline</div>
+            <div class="gal-item__title">Dotwork Study</div>
+            <div class="gal-item__meta">3 hours · Forearm</div>
+          </div>
+        </a>
+
+        <a class="gal-item" data-cat="real" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/7030909/pexels-photo-7030909.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Realism tattoo on arm" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Realism</div>
+            <div class="gal-item__title">Arm Piece</div>
+            <div class="gal-item__meta">6 hours · Bicep</div>
+          </div>
+        </a>
+
+        <a class="gal-item gal-item--wide" data-cat="geo" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4125985/pexels-photo-4125985.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Geometric mandala tattoo" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Geometric</div>
+            <div class="gal-item__title">Mandala Back</div>
+            <div class="gal-item__meta">12 hours · Back</div>
+          </div>
+        </a>
+
+        <a class="gal-item" data-cat="black" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4343485/pexels-photo-4343485.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Blackwork tattoo close-up" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Blackwork</div>
+            <div class="gal-item__title">Calf Study</div>
+            <div class="gal-item__meta">4 hours · Calf</div>
+          </div>
+        </a>
+
+        <a class="gal-item gal-item--tall" data-cat="real" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4125970/pexels-photo-4125970.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tattoo machine close-up" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Realism</div>
+            <div class="gal-item__title">Shoulder Piece</div>
+            <div class="gal-item__meta">9 hours · Shoulder</div>
+          </div>
+        </a>
+
+        <a class="gal-item" data-cat="fine" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4343477/pexels-photo-4343477.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Fineline tattoo work" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Fineline</div>
+            <div class="gal-item__title">Wrist Floral</div>
+            <div class="gal-item__meta">2 hours · Wrist</div>
+          </div>
+        </a>
+
+        <a class="gal-item" data-cat="geo" data-cursor="view" href="#">
+          <img src="https://images.pexels.com/videos/4125742/pexels-photo-4125742.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Geometric tattoo design" loading="lazy" onerror="this.parentElement.classList.add('gal-item--fallback')" />
+          <div class="gal-item__overlay">
+            <div class="gal-item__cat">Geometric</div>
+            <div class="gal-item__title">Sacred Geometry</div>
+            <div class="gal-item__meta">7 hours · Chest</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="gallery__cta reveal">
+        <p>This is just a slice. Full portfolio at the studio.</p>
+        <a href="#booking" class="link-arrow" data-cursor="hover">
+          Book a viewing visit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PROCESS SECTION ============== -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__num">/ 04</span>
+        <span class="section-head__label">How It Works</span>
+      </div>
+
+      <h2 class="section-title section-title--center reveal">
+        From idea to <span class="text-accent">forever</span> — in four steps.
+      </h2>
+
+      <div class="process__list">
+        <div class="process__row reveal">
+          <div class="process__num">01</div>
+          <div class="process__content">
+            <h3>Free Consultation</h3>
+            <p>Walk in or message us on WhatsApp. We talk through your idea, placement, sizing, budget. Zero pressure, zero charge.</p>
+          </div>
+        </div>
+
+        <div class="process__row reveal">
+          <div class="process__num">02</div>
+          <div class="process__content">
+            <h3>Custom Design</h3>
+            <p>Your artist hand-draws the piece from scratch. You see it, tweak it, approve it — before a single needle touches skin.</p>
+          </div>
+        </div>
+
+        <div class="process__row reveal">
+          <div class="process__num">03</div>
+          <div class="process__content">
+            <h3>The Session</h3>
+            <p>Sterile setup, fresh needles, branded inks. We work at your pace, with breaks whenever you need them.</p>
+          </div>
+        </div>
+
+        <div class="process__row reveal">
+          <div class="process__num">04</div>
+          <div class="process__content">
+            <h3>Aftercare &amp; Follow-Up</h3>
+            <p>Detailed healing plan handed over before you leave. We check in. Free first touch-up within 60 days if needed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TESTIMONIALS ============== -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__num">/ 05</span>
+        <span class="section-head__label">Words From The Chair</span>
+      </div>
+
+      <div class="testimonials__slider" id="testiSlider">
+        <div class="testi" data-active="true">
+          <div class="testi__quote">"</div>
+          <p class="testi__text">
+            Walked in nervous, walked out with a piece I genuinely cannot stop looking at.
+            The artist actually <em>listened</em> — refined the idea three times till it felt
+            like mine. Cleanest studio I've ever sat in.
+          </p>
+          <div class="testi__author">
+            <div class="testi__avatar">A</div>
+            <div>
+              <div class="testi__name">Aarav S.</div>
+              <div class="testi__role">First Tattoo · Forearm</div>
+            </div>
+            <div class="testi__stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="testi">
+          <div class="testi__quote">"</div>
+          <p class="testi__text">
+            Got my fourth tattoo here and honestly I'm not going anywhere else.
+            The detail on the linework is something I haven't seen at any other
+            Pune studio. Worth every rupee.
+          </p>
+          <div class="testi__author">
+            <div class="testi__avatar">P</div>
+            <div>
+              <div class="testi__name">Priya M.</div>
+              <div class="testi__role">Repeat Client · Back Piece</div>
+            </div>
+            <div class="testi__stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="testi">
+          <div class="testi__quote">"</div>
+          <p class="testi__text">
+            The consultation alone convinced me. They didn't try to upsell, didn't
+            rush — just sat with me till the design felt right. The tattoo healed
+            beautifully, no fading. Easy 5 stars.
+          </p>
+          <div class="testi__author">
+            <div class="testi__avatar">R</div>
+            <div>
+              <div class="testi__name">Rohan K.</div>
+              <div class="testi__role">Cover-Up · Bicep</div>
+            </div>
+            <div class="testi__stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonials__nav">
+        <button class="testi-btn" id="testiPrev" data-cursor="hover" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="testi-dots" id="testiDots">
+          <button class="testi-dot is-active" data-cursor="hover"></button>
+          <button class="testi-dot" data-cursor="hover"></button>
+          <button class="testi-dot" data-cursor="hover"></button>
+        </div>
+        <button class="testi-btn" id="testiNext" data-cursor="hover" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FAQ SECTION (NEW) ============== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq__grid">
+        <div class="faq__intro reveal">
+          <div class="section-head">
+            <span class="section-head__num">/ 06</span>
+            <span class="section-head__label">Common Questions</span>
+          </div>
+          <h2 class="section-title">
+            Honest answers, <br />
+            <span class="text-accent">before you book</span>.
+          </h2>
+          <p class="faq__lead">
+            Every question we get asked, in plain words. Anything we missed? Drop us a message.
+          </p>
+          <a href="https://wa.me/919637392802" target="_blank" rel="noopener" class="link-arrow" data-cursor="hover">
+            Ask us anything
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq-item reveal">
+            <summary>
+              <span>Does getting a tattoo hurt?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Honestly? A bit. But "pain" is a strong word — most clients say it feels like a constant scratch. Sensitive areas (ribs, ankles, behind the ear) sting more than fleshy ones (arms, thighs). We pace the session, check in often, and you can take breaks anytime.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>How long does a tattoo take?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Small fineline pieces wrap in 1–2 hours. Mid-size detailed work runs 3–5 hours. Large sleeves and back pieces are typically split across multiple sessions of 4–6 hours each. We confirm the time estimate during your free consultation.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>What does it cost?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Custom tattoos start at ₹2,500 for small fineline pieces. Mid-size work typically runs ₹6,000–15,000. Full sleeves and large back pieces start around ₹25,000+. The exact price is locked in <em>before</em> we start — no surprises.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Do I need to bring a design?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>References help, but they're not required. Many clients walk in with just a feeling, a memory, or a phrase. Our artist will guide you through theme, style, and placement during the consultation, then hand-draw the design from scratch.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Is the studio sterile and safe?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Absolutely non-negotiable for us. We use single-use sterile needles, branded medical-grade inks, fresh gloves and barriers for every session, and an autoclave for all reusable equipment. Every surface is wiped down before and after.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>How do I take care of my new tattoo?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>You'll leave with a printed aftercare guide and a recommended ointment. The 4-week summary: keep it clean, moisturized, out of direct sun, and avoid swimming pools. We follow up to make sure it heals clean — and you get a free touch-up within 60 days if anything's off.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Walk-ins or appointment?</span>
+              <span class="faq-item__icon"><span></span><span></span></span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Walk-ins are welcome between 11AM – 6:30PM, all 7 days. But for anything beyond a tiny piece, we strongly recommend booking ahead so we can dedicate a proper consultation slot and have your custom design ready.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== BOOKING / CONTACT ============== -->
+  <section class="booking" id="booking">
+    <div class="container">
+      <div class="booking__grid">
+        <div class="booking__left reveal">
+          <div class="section-head">
+            <span class="section-head__num">/ 07</span>
+            <span class="section-head__label">Book A Session</span>
+          </div>
+
+          <h2 class="section-title">
+            Ready to write the<br />
+            next <span class="text-accent">chapter?</span>
+          </h2>
+
+          <p class="booking__lead">
+            Drop your details. We'll reach out within a few hours to lock in a
+            consultation slot — usually same week. No commitment till the design's
+            approved.
+          </p>
+
+          <div class="booking__info">
+            <div class="booking__info-item">
+              <span class="booking__info-label">Studio</span>
+              <span class="booking__info-val">Flat 103, Sneh Symphony,<br />Above Cakeman / Takshira,<br />Behind Balewadi High Street,<br />Laxman Nagar, Balewadi, Pune 411045</span>
+            </div>
+            <div class="booking__info-item">
+              <span class="booking__info-label">Open</span>
+              <span class="booking__info-val">All 7 Days · 11AM – 6:30PM</span>
+            </div>
+            <div class="booking__info-item">
+              <span class="booking__info-label">Direct</span>
+              <span class="booking__info-val"><a href="tel:+919637392802">+91 96373 92802</a></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking__form reveal" id="bookingForm">
+          <div class="form-group">
+            <label for="bName">Your Name</label>
+            <input type="text" id="bName" required autocomplete="name" />
+            <span class="form-line"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bPhone">Phone</label>
+              <input type="tel" id="bPhone" required autocomplete="tel" />
+              <span class="form-line"></span>
+            </div>
+            <div class="form-group">
+              <label for="bEmail">Email</label>
+              <input type="email" id="bEmail" autocomplete="email" />
+              <span class="form-line"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bService">What you're after</label>
+            <select id="bService">
+              <option value="custom">Custom Tattoo</option>
+              <option value="piercing">Body Piercing</option>
+              <option value="cover">Cover-Up</option>
+              <option value="touch">Touch-Up</option>
+              <option value="other">Just Exploring</option>
+            </select>
+            <span class="form-line"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="bIdea">Tell us your idea</label>
+            <textarea id="bIdea" rows="4" placeholder="Style, placement, size, references…"></textarea>
+            <span class="form-line"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full" data-cursor="magnetic">
+            <span class="btn__label">Send Request</span>
+            <span class="btn__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+
+          <p class="form-note">By submitting, you agree to our gentle follow-up over WhatsApp / call. We don't spam.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT / LOCATION ============== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__block reveal">
+          <span class="contact__label">Visit</span>
+          <p>Flat 103, Sneh Symphony,<br />Above Cakeman / Takshira,<br />Behind Balewadi High Street,<br />Laxman Nagar, Balewadi,<br />Pune – 411045</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Sneh+Symphony+Balewadi+Pune+411045" target="_blank" rel="noopener" class="link-arrow" data-cursor="hover">
+            Open in Maps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="contact__block reveal">
+          <span class="contact__label">Connect</span>
+          <p><a href="tel:+919637392802">+91 96373 92802</a></p>
+          <p><a href="https://wa.me/919637392802">WhatsApp Us</a></p>
+          <p><a href="https://www.facebook.com/inkhunt" target="_blank" rel="noopener">@inkhunt — Facebook</a></p>
+        </div>
+
+        <div class="contact__block reveal">
+          <span class="contact__label">Hours</span>
+          <p>Monday – Sunday<br />11:00 AM – 6:30 PM</p>
+          <p style="opacity:.55;">Open all 7 days</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <h2 class="footer__big">Thus<br />Spake<br />The Soul.</h2>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__col">
+          <img src="logo.png" alt="Ink Hunt" class="footer__logo" id="footLogo" />
+          <p class="footer__about">Ink Hunt Tattoos — Pune's custom tattoo &amp; piercing sanctuary in Balewadi. Built on warmth, precision, and stories worth wearing.</p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Studio</h4>
+          <a href="#about" data-cursor="hover">About</a>
+          <a href="#services" data-cursor="hover">Services</a>
+          <a href="#gallery" data-cursor="hover">Gallery</a>
+          <a href="#process" data-cursor="hover">Process</a>
+          <a href="#faq" data-cursor="hover">FAQ</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Connect</h4>
+          <a href="#booking" data-cursor="hover">Book Now</a>
+          <a href="https://wa.me/919637392802" target="_blank" rel="noopener" data-cursor="hover">WhatsApp</a>
+          <a href="https://www.facebook.com/inkhunt" target="_blank" rel="noopener" data-cursor="hover">Facebook</a>
+          <a href="tel:+919637392802" data-cursor="hover">Call: +91 96373 92802</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Visit</h4>
+          <p>Flat 103, Sneh Symphony,<br />Above Cakeman / Takshira,<br />Balewadi High Street,<br />Pune – 411045</p>
+          <p>All 7 Days · 11AM – 6:30PM</p>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p>© 2026 Ink Hunt Tattoos. All Rights Reserved.</p>
+        <p>Crafted with red ink &amp; black coffee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============== ADMIN PANEL (access at /#admin) ============== -->
+  <div class="admin" id="adminPanel" aria-hidden="true">
+
+    <!-- LOGIN SCREEN -->
+    <div class="admin__login" id="adminLogin">
+      <a href="#home" class="admin__close" id="adminCloseLogin" aria-label="Close">×</a>
+      <div class="admin__login-card">
+        <img src="logo.png" alt="" class="admin__login-logo" id="adminLogo" />
+        <div class="admin__login-tag">STUDIO ACCESS</div>
+        <h2>Booking Dashboard</h2>
+        <p>Enter the studio password to view consultation requests.</p>
+        <form id="adminLoginForm">
+          <input type="password" id="adminPwd" placeholder="••••••••" autocomplete="off" />
+          <button type="submit" class="admin__btn admin__btn--primary">Enter Dashboard</button>
+        </form>
+        <p class="admin__login-err" id="adminErr"></p>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="admin__dash" id="adminDash" hidden>
+      <header class="admin__header">
+        <div class="admin__header-left">
+          <img src="logo.png" alt="" id="adminHeaderLogo" />
+          <div>
+            <h1>Consultation Requests</h1>
+            <p><span id="bookTotal">0</span> total · <span id="bookNew">0</span> new</p>
+          </div>
+        </div>
+        <div class="admin__header-actions">
+          <a href="#home" class="admin__btn admin__btn--ghost">← Back to site</a>
+          <button class="admin__btn admin__btn--ghost" id="adminLogout">Lock</button>
+        </div>
+      </header>
+
+      <div class="admin__toolbar">
+        <div class="admin__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="adminSearch" placeholder="Search name, phone, email, idea..." />
+        </div>
+        <select id="adminFilter">
+          <option value="all">All Status</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+        </select>
+        <select id="adminServiceFilter">
+          <option value="all">All Services</option>
+          <option value="custom">Custom Tattoo</option>
+          <option value="piercing">Piercing</option>
+          <option value="cover">Cover-Up</option>
+          <option value="touch">Touch-Up</option>
+          <option value="other">Just Exploring</option>
+        </select>
+        <button class="admin__btn admin__btn--ghost" id="adminExport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          Export CSV
+        </button>
+        <button class="admin__btn admin__btn--danger" id="adminClear">Clear All</button>
+      </div>
+
+      <div class="admin__list" id="adminList"></div>
+
+      <div class="admin__empty" id="adminEmpty" hidden>
+        <div class="admin__empty-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 24h32M16 36h20"/>
+            <rect x="8" y="12" width="48" height="40" rx="4"/>
+          </svg>
+        </div>
+        <h3>No requests yet</h3>
+        <p>When someone submits the booking form, it'll show up here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FLOATING WHATSAPP ============== -->
+  <a href="https://wa.me/919637392802?text=Hi%20Ink%20Hunt!%20I%27m%20interested%20in%20getting%20a%20tattoo." class="whatsapp-fab" target="_blank" rel="noopener" data-cursor="hover" aria-label="WhatsApp Us">
+    <svg viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16.003 3C9.376 3 4 8.376 4 15.003c0 2.65.86 5.103 2.318 7.094L4 29l7.087-2.27a11.94 11.94 0 0 0 4.916 1.06h.005C22.624 27.79 28 22.413 28 15.79 28 8.376 22.624 3 16.003 3zm0 22.42a9.94 9.94 0 0 1-5.066-1.388l-.363-.215-4.205 1.346 1.37-4.097-.236-.378a9.86 9.86 0 0 1-1.514-5.262c0-5.474 4.453-9.928 9.928-9.928 5.474 0 9.928 4.454 9.928 9.928 0 5.475-4.454 9.994-9.842 9.994zm5.46-7.443c-.298-.149-1.766-.872-2.04-.972-.273-.1-.473-.149-.672.15-.198.297-.77.97-.945 1.169-.174.198-.348.223-.646.075-.298-.15-1.258-.464-2.396-1.479-.886-.79-1.484-1.766-1.659-2.064-.174-.298-.018-.46.13-.609.134-.133.298-.348.447-.522.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.672-1.62-.92-2.218-.243-.583-.49-.504-.672-.513l-.572-.01c-.198 0-.521.075-.795.372-.273.298-1.045 1.02-1.045 2.488 0 1.466 1.07 2.884 1.219 3.083.149.198 2.106 3.214 5.103 4.508.713.308 1.27.492 1.704.63.715.227 1.367.195 1.882.118.574-.086 1.766-.722 2.014-1.42.249-.7.249-1.297.174-1.42-.075-.124-.273-.198-.572-.347z"/>
+    </svg>
+    <span class="whatsapp-fab__pulse"></span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
